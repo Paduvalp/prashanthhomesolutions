@@ -1,6 +1,6 @@
 <?php
 /**
- * Receives the enquiry form on contact.html and emails it using PHPMailer.
+ * Receives the enquiry form on contact.php and emails it using PHPMailer.
  */
 
 use PHPMailer\PHPMailer\PHPMailer;
@@ -20,7 +20,7 @@ function respond(int $status, bool $ok, string $message): void
         echo '<!DOCTYPE html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
             . '<title>Enquiry | Prashanth Home Solutions</title>'
             . '<body style="font-family:sans-serif;padding:24px"><p>' . htmlspecialchars($message) . '</p>'
-            . '<p><a href="contact.html">Back to Contact Us</a></p>';
+            . '<p><a href="contact.php">Back to Contact Us</a></p>';
     }
     exit;
 }
@@ -50,7 +50,7 @@ $phone   = field('phone');
 $service = field('service');
 $message = field('message');
 
-// Keep this list the same as the <select> options in contact.html.
+// Keep this list the same as the <select> options in contact.php.
 $services = [
     'Electrical Works', 'Plumbing Works', 'Copper Gas Pipeline', 'False Ceiling',
     'Interior Works', 'Painting Works', 'Tiles Work', 'Water Proofing',

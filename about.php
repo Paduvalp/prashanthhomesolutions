@@ -1,31 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>About Us | Prashanth Home Solutions</title>
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-<div class="topstrip"><div class="container">
-  <span>✉ <a href="mailto:prashanthhomesolutions@gmail.com">prashanthhomesolutions02@gmail.com</a></span>
-  <span>📞 <a href="tel:+919380989804">9380989804</a> / <a href="tel:+918892533841">8892533841</a></span>
-</div></div>
-
-<header><div class="container nav">
-  <a href="index.html" class="brand">
-    <svg viewBox="0 0 64 64"><rect x="26" y="10" width="12" height="46" fill="#1F3FA8"/><rect x="38" y="22" width="12" height="34" fill="#2f57d6"/><rect x="14" y="30" width="12" height="26" fill="#1F3FA8"/><path d="M6 44a26 26 0 0 1 40-22" fill="none" stroke="#F7941D" stroke-width="5" stroke-linecap="round"/></svg>
-    <span><b>Prashanth Home Solutions</b><small>Quality is our 1st priority</small></span>
-  </a>
-  <button class="menu-btn" aria-label="Menu">☰</button>
-  <nav><ul>
-    <li><a href="index.html">Home</a></li>
-    <li><a class="active" href="about.html">About Us</a></li>
-    <li><a href="services.html">Services</a></li>
-    <li><a href="gallery.html">Gallery</a></li>
-    <li><a class="cta" href="contact.html">Contact Us</a></li>
-  </ul></nav>
-</div></header>
+<?php
+$pageTitle = 'About Us | Prashanth Home Solutions';
+$activePage = 'about';
+include __DIR__ . '/includes/header.php';
+?>
 
 <section class="banner"><div class="container">
   <h1>About <span>Us</span></h1>
@@ -38,7 +15,7 @@
       <h2>We Build Your <span>Dream Home</span></h2>
       <p>Prashanth Home Solutions is a one-stop home services and construction company led by its proprietor, Prashanth. We handle everything from electrical and plumbing to interiors, tiles, painting, waterproofing and complete home or flat renovation.</p>
       <p>As the general contractor, we first create the highest level of trust and integrity with our clients. No project is too small for us — and every project gets the same dedication to quality, honesty and on-time delivery.</p>
-      <p><a class="btn btn-primary" href="contact.html">Talk To Us</a></p>
+      <p><a class="btn btn-primary" href="contact.php">Talk To Us</a></p>
     </div>
     <div class="photo"><div><span><img src="images/feature-bg.jpg" alt="guaranteed"></span><em>Guaranteed fast &amp; reliable services</em></div></div>
   </div>
@@ -77,17 +54,7 @@
 <section class="cta-band"><div class="container">
   <h2>Let's Build Something <span>Great Together</span></h2>
   <p>Call us today for a free consultation.</p>
-  <a class="btn btn-primary" href="contact.html">Contact Us</a>
+  <a class="btn btn-primary" href="contact.php">Contact Us</a>
 </div></section>
 
-<footer><div class="container foot">
-  <div><h4>Prashanth Home Solutions</h4><p>Quality is our 1st priority. Your one-stop partner for home building, renovation and maintenance.</p></div>
-  <div><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="services.html">Services</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="contact.html">Contact Us</a></li></ul></div>
-  <div><h4>Services</h4><ul><li>Kitchen Renovation</li><li>Bathroom Renovation/Remodelling</li><li>Interior &amp; Painting</li><li>Renovation</li></ul></div>
-  <div><h4>Get In Touch</h4><ul><li>Prop: Prashanth</li><li><a href="tel:+919380989804">9380989804</a> / <a href="tel:+918892533841">8892533841</a></li><li><a href="mailto:prashanthhomesolutions@gmail.com">prashanthhomesolutions02@gmail.com</a></li></ul></div>
-</div><div class="copy">© 2026 Prashanth Home Solutions. All rights reserved. Designed and Developed by KPNT Tech Pvt Ltd.</div></footer>
-
-<div class="float"><a class="wa" href="https://wa.me/919380989804" aria-label="WhatsApp">💬</a><a class="call" href="tel:+919380989804" aria-label="Call">📞</a></div>
-<script src="script.js"></script>
-</body>
-</html>
+<?php include __DIR__ . '/includes/footer.php'; ?>

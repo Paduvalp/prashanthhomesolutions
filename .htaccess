@@ -1,0 +1,7 @@
+# Pages moved from .html to .php (shared header/footer includes).
+# Redirect old links and bookmarks to the new URLs.
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^(index|about|services|gallery|contact)\.html$ /$1.php [R=301,L]
+</IfModule>
+DirectoryIndex index.php index.html

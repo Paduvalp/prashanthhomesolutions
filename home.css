@@ -10,8 +10,8 @@
   position:relative;color:#fff;min-height:88vh;display:flex;align-items:center;
   background:
     linear-gradient(100deg, rgb(10 10 10 / 2%) 0%, rgb(10 10 10 / 0%) 55%,rgba(10,10,10,.35) 100%),
-    var(--img-hero) center/cover no-repeat,
-    linear-gradient(135deg, #11111100, #2b2b2b00)
+    var(--img-hero) center top/100% auto no-repeat,
+    #111
 }
 .hero2::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:linear-gradient(90deg,var(--yellow),var(--orange))}
 .hero2 .container{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center;padding:70px 0}
@@ -100,6 +100,7 @@
 .cta-photo p{color:#ccc;margin-bottom:24px}
 
 @media(max-width:900px){
+  .hero2{background-size:cover,cover;background-position:center,center}
   .hero2 .container{grid-template-columns:1fr;padding:50px 0}
   .trust .container{grid-template-columns:repeat(2,1fr)}
   .timeline{grid-template-columns:repeat(2,1fr)}

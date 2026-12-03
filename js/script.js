@@ -23,7 +23,7 @@ if (lb) {
 }
 
 // Enquiry forms.
-// A form with an "action" (contact.html) is sent by PHP; one without opens the email app.
+// A form with an "action" (contact.php) is sent by PHP; one without opens the email app.
 const form = document.getElementById('enquiry');
 if (form) form.addEventListener('submit', async e => {
   e.preventDefault();
