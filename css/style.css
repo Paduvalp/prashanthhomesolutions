@@ -61,11 +61,15 @@ nav a.active.cta{background:var(--yellow)}
 .hero-card li::before{content:"✔";position:absolute;left:0;color:var(--orange)}
 
 /* page banner */
-.banner{background:linear-gradient(rgba(10,10,10,.8),rgba(10,10,10,.8)),url('images/banner-bg.jpg') center/cover,var(--black);color:#fff;padding:60px 0;position:relative;overflow:hidden;text-align:center}
+.banner{background:linear-gradient(rgba(10,10,10,.8),rgba(10,10,10,.8)),url('../images/banner-bg.jpg') center/cover,var(--black);color:#fff;padding:60px 0;position:relative;overflow:hidden;text-align:center}
 .banner::after{content:"";position:absolute;inset:auto 0 0 0;height:8px;background:linear-gradient(90deg,var(--yellow),var(--orange))}
 .banner h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:900}
 .banner h1 span{color:var(--yellow)}
 .banner p{color:#cfcfcf;margin-top:8px}
+.banner-about{background-image:linear-gradient(rgba(10,10,10,.75),rgba(10,10,10,.75)),url('../images/renovation.jpg')}
+.banner-services{background-image:linear-gradient(rgba(10,10,10,.75),rgba(10,10,10,.75)),url('../images/bg-services.jpg')}
+.banner-gallery{background-image:linear-gradient(rgba(10,10,10,.75),rgba(10,10,10,.75)),url('../images/work-2.jpg')}
+.banner-contact{background-image:linear-gradient(rgba(10,10,10,.75),rgba(10,10,10,.75)),url('../images/cta-bg.jpg')}
 
 /* trust strip */
 .stats{background:var(--yellow)}

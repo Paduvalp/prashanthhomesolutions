@@ -4,7 +4,7 @@ $activePage = 'services';
 include __DIR__ . '/includes/header.php';
 ?>
 
-<section class="banner"><div class="container">
+<section class="banner banner-services"><div class="container">
   <h1>Our <span>Services</span></h1>
   <p>We provide the best services — no project is too small for us</p>
 </div></section>

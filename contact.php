@@ -4,7 +4,7 @@ $activePage = 'contact';
 include __DIR__ . '/includes/header.php';
 ?>
 
-<section class="banner"><div class="container">
+<section class="banner banner-contact"><div class="container">
   <h1>Contact <span>Us</span></h1>
   <p>Get in touch — guaranteed fast &amp; reliable services</p>
 </div></section>
