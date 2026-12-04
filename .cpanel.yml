@@ -1,0 +1,19 @@
+---
+# cPanel Git Version Control deployment for GoDaddy shared hosting.
+# Copies the site into public_html. mail-config.php is NOT in git, so create it
+# once on the server (from mail-config.example.php); deployments never overwrite it.
+deployment:
+  tasks:
+    - export DEPLOYPATH=$HOME/public_html/
+    - /bin/mkdir -p $DEPLOYPATH
+    # Site files
+    - /bin/cp -R css $DEPLOYPATH
+    - /bin/cp -R js $DEPLOYPATH
+    - /bin/cp -R images $DEPLOYPATH
+    - /bin/cp -R includes $DEPLOYPATH
+    - /bin/cp .htaccess $DEPLOYPATH
+    - /bin/cp *.php $DEPLOYPATH
+    - /bin/cp home.css $DEPLOYPATH
+    - /bin/cp composer.json composer.lock $DEPLOYPATH
+    # Install PHPMailer (vendor/ is not in git)
+    - cd $DEPLOYPATH && /opt/cpanel/composer/bin/composer install --no-dev --optimize-autoloader --no-interaction
