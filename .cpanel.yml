@@ -16,4 +16,4 @@ deployment:
     - /bin/cp home.css $DEPLOYPATH
     - /bin/cp composer.json composer.lock $DEPLOYPATH
     # Install PHPMailer (vendor/ is not in git)
-    - cd $DEPLOYPATH && /opt/cpanel/composer/bin/composer install --no-dev --optimize-autoloader --no-interaction
+    - cd $DEPLOYPATH && curl -sS https://getcomposer.org/download/latest-stable/composer.phar -o composer.phar && php composer.phar install --no-dev --optimize-autoloader --no-interaction && rm -f composer.phar
