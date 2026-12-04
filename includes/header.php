@@ -29,9 +29,10 @@ $navLinks = [
 <?php if ($pageDescription !== ''): ?>
 <meta name="description" content="<?= $pageDescription ?>">
 <?php endif; ?>
-<link rel="stylesheet" href="css/style.css">
+<?php $assetVer = fn($f) => @filemtime(__DIR__ . '/../' . $f) ?: '1'; ?>
+<link rel="stylesheet" href="css/style.css?v=<?= $assetVer('css/style.css') ?>">
 <?php foreach ($extraCss as $css): ?>
-<link rel="stylesheet" href="<?= htmlspecialchars($css) ?>">
+<link rel="stylesheet" href="<?= htmlspecialchars($css) ?>?v=<?= $assetVer($css) ?>">
 <?php endforeach; ?>
 </head>
 <body>
