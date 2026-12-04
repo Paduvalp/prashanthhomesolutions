@@ -4,7 +4,7 @@ $activePage = 'gallery';
 include __DIR__ . '/includes/header.php';
 ?>
 
-<section class="banner"><div class="container">
+<section class="banner banner-gallery"><div class="container">
   <h1>Our <span>Gallery</span></h1>
   <p>A look at the kind of work we deliver</p>
 </div></section>

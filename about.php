@@ -4,7 +4,7 @@ $activePage = 'about';
 include __DIR__ . '/includes/header.php';
 ?>
 
-<section class="banner"><div class="container">
+<section class="banner banner-about"><div class="container">
   <h1>About <span>Us</span></h1>
   <p>Quality is our 1st priority</p>
 </div></section>

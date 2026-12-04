@@ -4,7 +4,7 @@ $activePage = 'contact';
 include __DIR__ . '/includes/header.php';
 ?>
 
-<section class="banner"><div class="container">
+<section class="banner banner-contact"><div class="container">
   <h1>Contact <span>Us</span></h1>
   <p>Get in touch — guaranteed fast &amp; reliable services</p>
 </div></section>
@@ -29,6 +29,7 @@ include __DIR__ . '/includes/header.php';
       </div>
       <label for="service">Service Needed</label>
       <select id="service" name="service">
+        <option>Select Scope of Work</option>
         <option>Electrical Works</option><option>Plumbing Works</option><option>Copper Gas Pipeline</option>
         <option>False Ceiling</option><option>Interior Works</option><option>Painting Works</option>
         <option>Tiles Work</option><option>Water Proofing</option><option>CCTV Installation</option>
