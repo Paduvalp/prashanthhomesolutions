@@ -26,6 +26,7 @@ header{background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(8px);backdrop-filt
 .nav{display:flex;align-items:center;justify-content:space-between;padding:10px 0}
 .brand{display:flex;align-items:center;gap:10px}
 .brand svg{width:46px;height:46px}
+.brand-logo{height:50px;width:auto;max-width:160px;object-fit:contain}
 .brand b{display:block;font-size:1.15rem;font-weight:800;line-height:1.1}
 .brand small{color:var(--orange);font-weight:600;font-size:.72rem}
 nav ul{display:flex;gap:6px;list-style:none;align-items:center}
@@ -59,6 +60,15 @@ nav a.active.cta{background:var(--yellow)}
 .hero-card h3{margin-bottom:12px}
 .hero-card li{list-style:none;padding:7px 0 7px 28px;position:relative;font-weight:600}
 .hero-card li::before{content:"✔";position:absolute;left:0;color:var(--orange)}
+/* .tcapply{
+  font-size: 55%;
+} */
+.aboutBox{
+  max-width: 72% !important;
+}
+.aboutText{
+  font-size: large;
+}
 
 /* page banner */
 .banner{background:linear-gradient(rgba(10,10,10,.8),rgba(10,10,10,.8)),url('../images/banner-bg.jpg') center/cover,var(--black);color:#fff;padding:60px 0;position:relative;overflow:hidden;text-align:center}
@@ -88,6 +98,11 @@ nav a.active.cta{background:var(--yellow)}
 .card h3{margin-bottom:6px;font-size:1.15rem}
 .card p{color:var(--muted);font-size:.95rem}
 .card ul{margin:10px 0 0 18px;color:var(--muted);font-size:.93rem}
+.card.has-img{padding-top:0;overflow:hidden}
+.card-img{margin:0 -24px 18px;aspect-ratio:16/10;overflow:hidden;background:#eee}
+.card-img img{width:100%;height:100%;object-fit:cover;transition:.4s}
+.card.has-img:hover .card-img img{transform:scale(1.05)}
+.card.has-img .icon{margin-top:-49px;position:relative;border:3px solid #fff}
 
 /* split */
 .split{display:grid;grid-template-columns:1fr 1fr;gap:46px;align-items:center}
@@ -129,6 +144,8 @@ nav a.active.cta{background:var(--yellow)}
 .lightbox{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;place-items:center;z-index:100;color:#fff;font-size:1.3rem;text-align:center;padding:20px}
 .lightbox.open{display:grid}
 .lightbox div{font-size:7rem}
+.lightbox img{max-width:min(92vw,1100px);max-height:78vh;border-radius:10px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.lightbox p{margin-top:12px}
 
 /* contact */
 .contact-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:34px}
@@ -138,6 +155,8 @@ nav a.active.cta{background:var(--yellow)}
 .info-item .i{width:44px;height:44px;border-radius:10px;background:var(--yellow);color:var(--black);display:grid;place-items:center;font-size:1.3rem;flex:none}
 .info-item small{color:#aaa;display:block}
 .info-item a:hover{color:var(--yellow)}
+.contact-wrap > *{min-width:0}
+.info-item > div{min-width:0;overflow-wrap:anywhere}
 form{background:var(--white);padding:34px 28px;border-radius:var(--radius);box-shadow:var(--shadow);border-top:5px solid var(--yellow)}
 form h3{margin-bottom:18px;font-size:1.4rem}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -161,7 +180,14 @@ footer a:hover{color:var(--yellow)}
 .float{position:fixed;right:18px;bottom:18px;display:flex;flex-direction:column;gap:10px;z-index:60}
 .float a{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:1.5rem;box-shadow:var(--shadow);color:#fff}
 .float .wa{background:#25D366}
-.float .call{background:var(--orange)}
+.float .wa svg{width:32px;height:32px}
+.info-item .i.wa{background:#25D366;color:#fff}
+.info-item .i svg{width:26px;height:26px}
+.float .call{
+  color: black;
+  font-size: xx-large;
+  background:var(--orange)
+}
 
 @media(max-width:900px){
   .g3,.g4{grid-template-columns:repeat(2,1fr)}
@@ -179,4 +205,14 @@ footer a:hover{color:var(--yellow)}
   .g2,.g3,.g4,.row,.foot,.gallery{grid-template-columns:1fr}
   .section{padding:52px 0}
   .topstrip .container{justify-content:center;text-align:center}
+  nav ul{background:var(--black);border-top:3px solid var(--yellow)}
+  nav ul a{display:block;padding:12px 16px}
+  .row{gap:0}
+}
+@media(max-width:420px){
+  .brand{gap:8px;min-width:0}
+  .brand svg{width:38px;height:38px}
+  .brand-logo{height:40px;max-width:96px}
+  .brand b{font-size:.98rem}
+  .brand small{font-size:.66rem}
 }

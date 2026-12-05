@@ -15,7 +15,17 @@ filterBtns.forEach(b => b.addEventListener('click', () => {
 const lb = document.querySelector('.lightbox');
 if (lb) {
   tiles.forEach(t => t.addEventListener('click', () => {
-    lb.querySelector('div').textContent = t.dataset.icon;
+    const box = lb.querySelector('div');
+    const img = t.querySelector('img');
+    box.textContent = '';
+    if (img) {
+      const big = document.createElement('img');
+      big.src = img.src;
+      big.alt = img.alt;
+      box.appendChild(big);
+    } else {
+      box.textContent = t.dataset.icon || '';
+    }
     lb.querySelector('p').textContent = t.querySelector('.cap').textContent;
     lb.classList.add('open');
   }));
@@ -50,7 +60,7 @@ if (form) form.addEventListener('submit', async e => {
     const res = await fetch(url, { method: 'POST', body: d, headers: { Accept: 'application/json' } });
     result = await res.json();
   } catch (err) {
-    result = { ok: false, message: 'Sorry, your enquiry could not be sent. Please call us on 9380989804 or message us on WhatsApp.' };
+    result = { ok: false, message: 'Sorry, your enquiry could not be sent. Please call us or message us on WhatsApp.' };
   }
 
   msg.textContent = result.message;
@@ -59,4 +69,16 @@ if (form) form.addEventListener('submit', async e => {
   if (result.ok) form.reset();
   button.disabled = false;
   button.textContent = label;
+});
+
+// Reviews: show "Read more" only on reviews that are cut short.
+document.querySelectorAll('.review').forEach(card => {
+  const text = card.querySelector('blockquote p');
+  const more = card.querySelector('.more');
+  if (!text || !more) return;
+  if (text.scrollHeight > text.clientHeight + 2) more.hidden = false;
+  more.addEventListener('click', () => {
+    const open = card.classList.toggle('open');
+    more.textContent = open ? 'Show less' : 'Read more';
+  });
 });

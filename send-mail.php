@@ -32,7 +32,9 @@ function field(string $name): string
     return is_string($value) ? trim($value) : '';
 }
 
-const FAILURE = 'Sorry, your enquiry could not be sent. Please call us on 9380989804 or message us on WhatsApp.';
+require_once __DIR__ . '/includes/site.php';
+
+define('FAILURE', 'Sorry, your enquiry could not be sent. Please call us on ' . settings()['phone'] . ' or message us on WhatsApp.');
 const SUCCESS = 'Thank you! Your enquiry has been sent. We will contact you soon.';
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
@@ -72,6 +74,14 @@ if (!in_array($service, $services, true)) {
 }
 if (!preg_match('/^.{0,2000}$/su', $message)) {
     respond(422, false, 'Please keep your message under 2000 characters.');
+}
+
+// Keep a copy for the admin dashboard, so no enquiry is lost even if the email fails.
+try {
+    $source = in_array(field('source'), ['contact', 'home'], true) ? field('source') : '';
+    log_enquiry(['name' => $name, 'phone' => $phone, 'service' => $service, 'message' => $message, 'source' => $source]);
+} catch (\Throwable $e) {
+    error_log('send-mail.php: could not save enquiry: ' . $e->getMessage());
 }
 
 // Load PHPMailer: installed with Composer, or uploaded by hand into /PHPMailer.

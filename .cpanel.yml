@@ -2,6 +2,10 @@
 # cPanel Git Version Control deployment for GoDaddy shared hosting.
 # Copies the site into public_html. mail-config.php is NOT in git, so create it
 # once on the server (from mail-config.example.php); deployments never overwrite it.
+# The same goes for db-config.php (MySQL login, from db-config.example.php) and
+# admin-config.php (first admin login, from admin-config.example.php).
+# Admin-panel content is stored in the MySQL database; uploads/ (photos and logo)
+# is created on the server by the admin panel. Deployments never touch either.
 deployment:
   tasks:
     - export DEPLOYPATH=$HOME/public_html/
@@ -11,6 +15,7 @@ deployment:
     - /bin/cp -R js $DEPLOYPATH
     - /bin/cp -R images $DEPLOYPATH
     - /bin/cp -R includes $DEPLOYPATH
+    - /bin/cp -R admin $DEPLOYPATH
     - /bin/cp .htaccess $DEPLOYPATH
     - /bin/cp *.php $DEPLOYPATH
     - /bin/cp home.css $DEPLOYPATH

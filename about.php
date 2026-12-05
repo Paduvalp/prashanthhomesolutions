@@ -13,8 +13,25 @@ include __DIR__ . '/includes/header.php';
   <div class="container split">
     <div>
       <h2>We Build Your <span>Dream Home</span></h2>
-      <p>Prashanth Home Solutions is a one-stop home services and construction company led by its proprietor, Prashanth. We handle everything from electrical and plumbing to interiors, tiles, painting, waterproofing and complete home or flat renovation.</p>
-      <p>As the general contractor, we first create the highest level of trust and integrity with our clients. No project is too small for us — and every project gets the same dedication to quality, honesty and on-time delivery.</p>
+      <p>For 9+ years, Prashanth Home Solutions has helped families in Bangalore turn ordinary houses into homes they enjoy living in. We handle interiors and renovations from start to finish, so you deal with one trusted team instead of many contractors.</p>
+      <p><h2>Our Story</h2>We started with a simple belief: a good home does not have to come with stress, delays or surprise bills. Over 9+ years we have grown from small repair and renovation jobs into a full interior and renovation company. Our work covers 600+ completed homes and projects across Bangalore. Every project is handled with the same care we would give our own home.</p>
+      <p>
+        <h2>What We Do</h2>
+        <ul>
+          <li>Bathroom renovation: complete makeovers with waterproofing, plumbing, tiling, fixtures, electrical and finishing</li>
+          <li>Home renovation: flooring, tiling, painting, doors, windows and civil work</li>
+          <li>Interior design and execution: modular wardrobes, kitchens, false ceilings, wall panelling and furniture</li>
+          <li>Upgrades: replacing old fittings, fixing leaks and refreshing tired spaces</li>
+        </ul>
+      </p>
+      <p>
+        <h2>How We Work</h2>
+        1.	<b>Site visit and measurement:</b> we visit, understand your needs and take accurate measurements.<br>
+        2.	<b>Detailed estimate:</b> you get a clear quotation with specifications and timelines.<br>
+        3.	<b>Execution:</b> work starts on the agreed date, supervised daily.<br>
+        4.	<b>Quality check and handover:</b> we inspect everything with you before the final handover.<br>
+
+      </p>
       <p><a class="btn btn-primary" href="contact.php">Talk To Us</a></p>
     </div>
     <div class="photo"><div><span><img src="images/feature-bg.jpg" alt="guaranteed"></span><em>Guaranteed fast &amp; reliable services</em></div></div>
@@ -25,27 +42,27 @@ include __DIR__ . '/includes/header.php';
   <div class="container">
     <div class="section-title"><h2>Why Choose <span>Us</span></h2><div class="bar"></div></div>
     <div class="grid g3">
-      <div class="card"><div class="icon">🤝</div><h3>Passionate &amp; Trustworthy</h3><p>We put our heart into every project and earn your trust with our work.</p></div>
-      <div class="card"><div class="icon">✅</div><h3>Honest &amp; Dependable</h3><p>Transparent quotes, clear communication and no surprises.</p></div>
-      <div class="card"><div class="icon">📈</div><h3>Always Improving</h3><p>We keep learning and upgrading our methods and materials.</p></div>
-      <div class="card"><div class="icon">⏱️</div><h3>On-Time Handover</h3><p>Projects handed over as per the exact time schedule.</p></div>
-      <div class="card"><div class="icon">🏆</div><h3>Best Quality Work</h3><p>Quality is our 1st priority — in every detail, on every job.</p></div>
-      <div class="card"><div class="icon">🧰</div><h3>One Team, Many Skills</h3><p>Electrical, plumbing, interiors and more, all under one roof.</p></div>
+      <div class="card"><div class="icon">🤝</div><h3>9+ years of hands-on experience</h3><p>Hundreds of happy homes. One trusted name.</p></div>
+      <div class="card"><div class="icon">✅</div><h3>Clear, itemised estimates</h3><p>every item, quantity and rate is listed, with no hidden charges.</p></div>
+      <div class="card"><div class="icon">📈</div><h3>Quality materials and brands</h3><p>we use trusted brands such as Virgo, Century, ApplePly, Merino, Hettich, Ebco, Jaquar, Cera fixtures, Kajaria, Rak, Anchor, Asian paints, Fosroc waterproofing and we are open about specifications.</p></div>
+      <div class="card"><div class="icon">⏱️</div><h3>Fixed timelines</h3><p>we commit to a completion schedule and keep you updated.</p></div>
+      <div class="card"><div class="icon">🏆</div><h3>Transparent payments</h3><p>you pay in stages linked to progress, and the final payment is made only at handover.</p></div>
+      <div class="card"><div class="icon">🧰</div><h3>Skilled in-house team</h3><p>Our trained craftsmen work under dedicated site supervision, and we leave your home clean and ready to move in.</p></div>
     </div>
   </div>
 </section>
 
 <section class="section">
   <div class="container split">
-    <div class="photo"><div><span><img src="images/bg-faq.jpg" alt="prashanth"></span><em>Prop: Prashanth</em></div></div>
+    <div class="photo"><div><span><img src="images/bg-faq.jpg" alt="prashanth"></span></div></div>
     <div>
       <h2>Our <span>Mission</span></h2>
-      <p>To make home building, renovation and maintenance simple, affordable and stress-free — by delivering dependable workmanship backed by honest service.</p>
+      <p>Our mission is to make every home project simple, affordable and stress-free, with quality workmanship and honest service from the first visit to the final handover.</p>
       <ul class="ticks">
         <li>Quality is our 1st priority</li>
-        <li>Fair and transparent pricing</li>
-        <li>Respect for your time and your home</li>
-        <li>Support after the work is done</li>
+        <li>Fair and transparent pricing, with no hidden costs</li>
+        <li>Respect for your time, budget and home</li>
+        <li>Dedicated support even after handover</li>
       </ul>
     </div>
   </div>
