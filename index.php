@@ -10,8 +10,8 @@ include __DIR__ . '/includes/header.php';
 <section class="hero2"><div class="container">
   <div>
     <span class="eyebrow">Build your dream home</span>
-    <h1>Home Interiors &amp; Renovations, <span>Done Right.</span></h1>
-    <p class="lead">No project is too small for us. From electrical and plumbing to interiors, tiles and complete renovation — guaranteed fast &amp; reliable services from one trusted team.</p>
+    <h1>Home Interiors &amp; Renovations</h1>
+    <p class="lead">End to End Interiors and Renovation — guaranteed fast &amp; reliable services from one trusted team.</p>
     <div class="chips"><span>🛋️ Interiors</span><span>🏠 Renovation</span><span>🛋️ Kitchen Remodeling</span><span>🚰 Bathroom Remodeling</span></div>
     <div class="actions">
       <a class="btn btn-primary" href="contact.php">Get Free Quote</a>
@@ -19,12 +19,13 @@ include __DIR__ . '/includes/header.php';
     </div>
   </div>
   <form class="quote" id="enquiry" action="send-mail.php" method="post">
+    <input type="hidden" name="source" value="home">
     <h3 id="quote">Get A Free Quote</h3>
     <p class="sub">Tell us what you need — we'll call you back.</p>
     <input name="name" required placeholder="Your name">
     <input name="phone" type="tel" required placeholder="Phone number">
     <select name="service">
-      <option>Scope of work</option>
+      <option>Select Scope of Work</option>
       <option>Interior Works</option><option>Home / Flat Renovation</option><option>Kitchen Renovation</option>
       <option>Bathroom Renovation</option><option>Electrical Works</option><option>Plumbing Works</option>
       <option>Painting Works</option><option>Tiles Work</option><option>False Ceiling</option>
@@ -38,7 +39,7 @@ include __DIR__ . '/includes/header.php';
 </div></section>
 
 <section class="trust"><div class="container">
-  <div><b>10/25/30* Years</b><span>Warranty</span></div>
+  <div><b>10/25/30* Years</b><span>Warranty - <small class="tcapply">T&amp;C apply</small></span></div>
   <div><b>45-90*</b><span>Days Delivery</span></div>
   <!-- <div><b>Quality First</b><span>Best quality work</span></div> -->
   <!-- <div><b>Any Size</b><span>No project too small</span></div> -->
@@ -61,17 +62,10 @@ include __DIR__ . '/includes/header.php';
 </section>
 
 <!-- FEATURE with photo background -->
-<section class="feature"><div class="container"><div class="box">
-  <span class="eyebrow">Why choose us</span>
-  <h2 style="margin-top:14px">As The General Contractor, We First Create <span>Trust &amp; Integrity</span></h2>
-  <p>We treat every project with the same care, clear communication and commitment to deadlines.</p>
-  <ul class="ticks">
-    <li>We are passionate &amp; trustworthy</li>
-    <li>Honest and dependable</li>
-    <li>Always improving</li>
-    <li>Project handover as per exact time schedule</li>
-    <li>Providing best quality work</li>
-  </ul>
+<section class="feature"><div class="container"><div class="box aboutBox">
+  <span class="eyebrow">Why Choose Prashanth Home Solutions?</span>
+  <h2 style="margin-top:14px">Your Home. Your Vision. Our Responsibility.</h2>
+  <p class="aboutText">At Prashanth Home Solutions, we believe every home deserves thoughtful design, quality workmanship and personal attention. With the proprietor directly involved in every project, we ensure a smooth, transparent and hassle-free experience from start to finish.</p>
   <p style="margin-top:22px"><a class="btn btn-primary" href="about.php">About Us</a></p>
 </div></div></section>
 
@@ -94,23 +88,48 @@ include __DIR__ . '/includes/header.php';
     <div class="section-title"><h2>Our <span>Work</span></h2><div class="bar"></div><p>A glimpse of what we do — see more in the gallery.</p></div>
     <div class="strip">
       <a class="s1" href="gallery.php"><span>Interior Works</span></a>
-      <a class="s2" href="gallery.php"><span>Kitchen Renovation</span></a>
-      <a class="s3" href="gallery.php"><span>Bathroom Remodel</span></a>
+      <a class="s2" href="gallery.php"><span>Bathroom Remodel</span></a>
+      <a class="s3" href="gallery.php"><span>Kitchen Renovation</span></a>
       <a class="s4" href="gallery.php"><span>False Ceiling</span></a>
-      <a class="s5" href="gallery.php"><span>Tiles &amp; Painting</span></a>
+      <a class="s5" href="gallery.php"><span>Interior Works</span></a>
     </div>
   </div>
 </section>
+
+<?php $reviews = home_reviews(); if ($reviews): ?>
+<!-- REVIEWS (managed in Admin > Reviews) -->
+<section class="section reviews" id="reviews">
+  <div class="container">
+    <div class="section-title"><h2>What Our <span>Customers Say</span></h2><div class="bar"></div><p>Real words from homeowners we've worked with.</p></div>
+    <div class="review-grid">
+<?php foreach ($reviews as $r): ?>
+      <figure class="review">
+        <div class="stars" role="img" aria-label="Rated <?= (int) $r['rating'] ?> out of 5"><?= stars((int) $r['rating']) ?></div>
+        <blockquote><p><?= nl2br(e($r['text'])) ?></p></blockquote>
+        <button class="more" type="button" hidden>Read more</button>
+        <figcaption>
+<?php if ($r['photo'] !== ''): ?>
+          <img class="avatar" src="<?= e($r['photo']) ?>" alt="" loading="lazy">
+<?php else: ?>
+          <span class="avatar" aria-hidden="true"><?= e(initials($r['name'])) ?></span>
+<?php endif; ?>
+          <span><b><?= e($r['name']) ?></b><?php if ($r['location'] !== ''): ?><small><?= e($r['location']) ?></small><?php endif; ?></span>
+        </figcaption>
+      </figure>
+<?php endforeach; ?>
+    </div>
+  </div>
+</section>
+<?php endif; ?>
 
 <!-- FAQ -->
 <section class="section bg-faq">
   <div class="container">
     <div class="section-title"><h2>Frequently Asked <span>Questions</span></h2><div class="bar"></div></div>
     <div class="faq">
-      <details><summary>Do you take small jobs?</summary><p>Yes. No project is too small for us — from a single repair to a full renovation.</p></details>
-      <details><summary>Which services do you offer?</summary><p>Electrical, plumbing, copper gas pipeline, false ceiling, interiors, tiles, painting, waterproofing, CCTV, UPS/inverter/battery, solar water heater, water level controllers and home/flat renovation.</p></details>
-      <details><summary>How do I get a quote?</summary><p>Fill in the quote form, or call 9380989804 / 8892533841. We'll arrange a visit and share an estimate.</p></details>
-      <details><summary>Do you help with home loans?</summary><p>Yes, we provide home loan assistance. Contact us to know more.</p></details>
+      <details><summary>Do you take civil/renovation works?</summary><p>Yes. We will take care of end to end interiors and renovations</p></details>
+      <details><summary>Which services do you offer?</summary><p>Modular Kitchen, Wardrobes, Electrical, Plumbing, Copper gas pipeline, False ceiling, Interiors, Tiles, Painting, Waterproofing, CCTV, Home/flat renovation.</p></details>
+      <details><summary>How do I get a quote?</summary><p>Fill in the quote form, or call/whatsapp <?= e($site['phone']) ?>. We'll arrange a visit and share an estimate.</p></details>
     </div>
   </div>
 </section>
@@ -118,7 +137,7 @@ include __DIR__ . '/includes/header.php';
 <section class="cta-photo"><div class="container">
   <h2>Ready To Build Your <span>Dream Home?</span></h2>
   <p>Guaranteed fast &amp; reliable services. Get in touch today.</p>
-  <a class="btn btn-outline" href="tel:+918892533841">📞 8892533841</a>
+  <a class="btn btn-outline" href="<?= e(tel_link($site['phone'])) ?>">✆<span> <?= e($site['phone']) ?></span></a>
 </div></section>
 
 <?php include __DIR__ . '/includes/footer.php'; ?>

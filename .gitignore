@@ -1,2 +1,6 @@
 mail-config.php
+admin-config.php
+db-config.php
 /vendor/
+/data/
+/uploads/
